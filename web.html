@@ -1,0 +1,294 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover the perfect clothing recommendations for your style">
+    <title>Clothing Recommendation</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Keep navbar dark and slightly translucent with smooth entrance */
+        .nav-glass {
+            background: #000 !important; /* solid black per request */
+            backdrop-filter: blur(6px);
+            transition: background 0.3s ease, transform 0.3s ease;
+            padding-top: 0.45rem;
+            padding-bottom: 0.45rem;
+        }
+
+        /* Content area below navbar */
+        .content-section {
+            background: #f8f9fa;
+            min-height: 100vh;
+            padding: 2.5rem 0;
+        }
+
+        /* Navbar brand and search sizing */
+        .navbar-brand { font-weight: 800; font-size: 1.25rem; }
+        .search-group { min-width: 220px; max-width: 520px; width: 38vw; max-width: 520px; }
+
+        /* Small animations for nav actions */
+        .nav-action-anim { transition: transform 0.25s ease; }
+        .nav-action-anim:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark nav-glass fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand animate__animated animate__slideInLeft" href="#">
+                <i class="fas fa-tshirt me-2"></i>Clothing Recommendation
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto animate__animated animate__slideInRight">
+                    <li class="nav-item">
+                        <a class="nav-link" href="registration.html">
+                            <i class="fas fa-user-plus me-1"></i> Register
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login/login.html">
+                            <i class="fas fa-sign-in-alt me-1"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#cart">
+                            <i class="fas fa-shopping-cart me-1"></i> Cart
+                        </a>
+                    </li>
+                    </ul>
+                    <!-- Merged search bar inside navbar -->
+                    <form class="d-flex ms-3 search-group animate__animated animate__fadeIn nav-action-anim" role="search" onsubmit="return false;">
+                        <input id="search-input" class="form-control me-2" type="search" placeholder="Search clothing..." aria-label="Search">
+                        <button id="search-btn" class="btn btn-outline-light" type="button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </form>
+                </ul>
+            </div>
+        </div>
+    
+    </nav>
+
+    <!-- Navbar now includes brand + search; hero section removed per request -->
+    <!-- Search is merged into the navbar (see above) -->
+            <div class="slider-container">
+                <div class="slider" id="slider">
+                    <!-- 5 slides, example data -->
+                    <div class="slide" data-name="White Shirt" data-desc="Classic white shirt for all occasions." data-size="M,L,XL" data-price="799" data-img="images/white-shirt.jpg">
+                        <img src="https://www.urbanofashion.com/cdn/shop/files/shirtsolreg-01-white.jpg?v=1738593655&width=360" alt="White Shirt">
+                        <div class="slide-content">
+                            <h2>White Shirt</h2>
+                            <p>Classic white shirt for all occasions.</p>
+                            <p>Size: M, L, XL</p>
+                            <p>Price: ₹799</p>
+                            <button class="slide-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="slide" data-name="Black Jeans" data-desc="Slim fit black jeans." data-size="30,32,34" data-price="1099" data-img="images/black-jeans.jpg">
+                        <img src="https://www.under510.com/cdn/shop/files/under-510-jeans-for-short-men-black-1.jpg?v=1744148463&width=800" alt="Black Jeans">
+                        <div class="slide-content">
+                            <h2>Black Jeans</h2>
+                            <p>Slim fit black jeans.</p>
+                            <p>Size: 30, 32, 34</p>
+                            <p>Price: ₹1099</p>
+                            <button class="slide-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="slide" data-name="Floral Dress" data-desc="Elegant floral dress for summer." data-size="S,M,L" data-price="1299" data-img="images/floral-dress.jpg">
+                        <img src="https://catherinesofpartick.co.uk/wp-content/uploads/2022/10/7G129_background.jpg" alt="Floral Dress">
+                        <div class="slide-content">
+                            <h2>Floral Dress</h2>
+                            <p>Elegant floral dress for summer.</p>
+                            <p>Size: S, M, L</p>
+                            <p>Price: ₹1299</p>
+                            <button class="slide-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="slide" data-name="Oversized Hoodie" data-desc="Stay cozy and fashionable." data-size="M,L,XL" data-price="1199" data-img="images/hoodie.jpg">
+                        <img src="https://image.hm.com/assets/hm/e3/75/e3752001cf80839c09e9312cccf5d21e100676e6.jpg?imwidth=2160" alt="Oversized Hoodie">
+                        <div class="slide-content">
+                            <h2>Oversized Hoodie</h2>
+                            <p>Stay cozy and fashionable.</p>
+                            <p>Size: M, L, XL</p>
+                            <p>Price: ₹1199</p>
+                            <button class="slide-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="slide" data-name="Denim Skirt" data-desc="Trendy denim skirt for outings." data-size="S,M,L" data-price="899" data-img="images/denim-skirt.jpg">
+                        <img src="https://sassafras.in/cdn/shop/files/SFSKRT3461-1_aa06a224-4683-4bcf-b41d-6a2381fe4b67_800x.jpg?v=1751460008" alt="Denim Skirt">
+                        <div class="slide-content">
+                            <h2>Denim Skirt</h2>
+                            <p>Trendy denim skirt for outings.</p>
+                            <p>Size: S, M, L</p>
+                            <p>Price: ₹899</p>
+                            <button class="slide-cart-btn">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main>
+            <!-- Product Gallery -->
+            <section id="product-gallery">
+                <h2>Explore More Styles</h2>
+                <div id="gallery-list">
+                    <!-- 10-15 product images, example -->
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://cdn.shopify.com/s/files/1/0123/5065/2473/files/1080_White-Mainstay-Cotton-Shirt.jpg?v=1707958997&format=webp&width=1200&height=1200" alt="White Shirt" data-name="White Shirt" data-price="799">
+                        <div class="product-info">
+                            <h3>White Shirt</h3>
+                            <p><strong>₹799</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('White Shirt', 799, 'https://cdn.shopify.com/s/files/1/0123/5065/2473/files/1080_White-Mainstay-Cotton-Shirt.jpg?v=1707958997&format=webp&width=1200&height=1200')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://m.media-amazon.com/images/I/515k3sc1rmL._SY741_.jpg" alt="Black Jeans" data-name="Black Jeans" data-price="1099">
+                        <div class="product-info">
+                            <h3>Black Jeans</h3>
+                            <p><strong>₹1099</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Black Jeans', 1099, 'https://m.media-amazon.com/images/I/515k3sc1rmL._SY741_.jpg')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://pinkcloset.in/cdn/shop/files/Elsa-Floral_min_3.jpg?v=1714044447&width=713" alt="Floral Dress" data-name="Floral Dress" data-price="1299">
+                        <div class="product-info">
+                            <h3>Floral Dress</h3>
+                            <p><strong>₹1299</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Floral Dress', 1299, 'https://pinkcloset.in/cdn/shop/files/Elsa-Floral_min_3.jpg?v=1714044447&width=713')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://www.zamsfashion.in/cdn/shop/files/techwear-01-oversized-hoodie-zams-1-597050.jpg?v=1720537998&width=990" alt="Oversized Hoodie" data-name="Oversized Hoodie" data-price="1199">
+                        <div class="product-info">
+                            <h3>Oversized Hoodie</h3>
+                            <p><strong>₹1199</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Oversized Hoodie', 1199, 'https://www.zamsfashion.in/cdn/shop/files/techwear-01-oversized-hoodie-zams-1-597050.jpg?v=1720537998&width=990')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://i5.walmartimages.com/asr/d0ee8aa2-6132-42be-8f52-81dbe0cb91c6_1.c74fc8590f4e89d2e3a253ffa0499e3c.jpeg" alt="Denim Skirt" data-name="Denim Skirt" data-price="899">
+                        <div class="product-info">
+                            <h3>Denim Skirt</h3>
+                            <p><strong>₹899</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Denim Skirt', 899, 'https://i5.walmartimages.com/asr/d0ee8aa2-6132-42be-8f52-81dbe0cb91c6_1.c74fc8590f4e89d2e3a253ffa0499e3c.jpeg')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://campussutra.com/cdn/shop/files/CSMSSRT7738_1_3b3a4a5e-5da6-48a2-9bb3-c4bfdbe43f3f.jpg?v=1731147468&width=800" alt="Checked Shirt" data-name="Checked Shirt" data-price="699">
+                        <div class="product-info">
+                            <h3>Checked Shirt</h3>
+                            <p><strong>₹699</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Checked Shirt', 699, 'https://campussutra.com/cdn/shop/files/CSMSSRT7738_1_3b3a4a5e-5da6-48a2-9bb3-c4bfdbe43f3f.jpg?v=1731147468&width=800')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://www.rockstarjeans.com/cdn/shop/products/RDQ0003_2.jpg?v=1673620233&width=493" alt="Blue Jeans" data-name="Blue Jeans" data-price="999">
+                        <div class="product-info">
+                            <h3>Blue Jeans</h3>
+                            <p><strong>₹999</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Blue Jeans', 999, 'https://www.rockstarjeans.com/cdn/shop/products/RDQ0003_2.jpg?v=1673620233&width=493')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://sudathi.com/cdn/shop/files/3579S2516_1.jpg?v=1709816476&width=1100" alt="Silk Saree" data-name="Silk Saree" data-price="2499">
+                        <div class="product-info">
+                            <h3>Silk Saree</h3>
+                            <p><strong>₹2499</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Silk Saree', 2499, 'https://sudathi.com/cdn/shop/files/3579S2516_1.jpg?v=1709816476&width=1100')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images-cdn.ubuy.co.in/665aaed151378f161d43a7c6-oversized-graphic-tshirt-for-men-letter.jpg" alt="Graphic T-Shirt" data-name="Graphic T-Shirt" data-price="599">
+                        <div class="product-info">
+                            <h3>Graphic T-Shirt</h3>
+                            <p><strong>₹599</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Graphic T-Shirt', 599, 'https://images-cdn.ubuy.co.in/665aaed151378f161d43a7c6-oversized-graphic-tshirt-for-men-letter.jpg')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://chriscross.in/cdn/shop/files/ChrisCrossNavyBlueCottonT-Shirt.jpg?v=1740994598&width=1000" alt="Plain T-Shirt" data-name="Plain T-Shirt" data-price="399">
+                        <div class="product-info">
+                            <h3>Plain T-Shirt</h3>
+                            <p><strong>₹399</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Plain T-Shirt', 399, 'https://chriscross.in/cdn/shop/files/ChrisCrossNavyBlueCottonT-Shirt.jpg?v=1740994598&width=1000')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Leather Jacket" data-name="Leather Jacket" data-price="3999">
+                        <div class="product-info">
+                            <h3>Leather Jacket</h3>
+                            <p><strong>₹3999</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Leather Jacket', 3999, 'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Summer Dress" data-name="Summer Dress" data-price="1299">
+                        <div class="product-info">
+                            <h3>Summer Dress</h3>
+                            <p><strong>₹1299</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Summer Dress', 1299, 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Formal Blazer" data-name="Formal Blazer" data-price="2499">
+                        <div class="product-info">
+                            <h3>Formal Blazer</h3>
+                            <p><strong>₹2499</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Formal Blazer', 2499, 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Casual Sweater" data-name="Casual Sweater" data-price="899">
+                        <div class="product-info">
+                            <h3>Casual Sweater</h3>
+                            <p><strong>₹899</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Casual Sweater', 899, 'https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Evening Gown" data-name="Evening Gown" data-price="4999">
+                        <div class="product-info">
+                            <h3>Evening Gown</h3>
+                            <p><strong>₹4999</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Evening Gown', 4999, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80')">Add to Cart</button>
+                    </div>
+                    <div class="gallery-item-container">
+                        <img class="gallery-item" src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcROzTW1y8nJGNNBSsXOCucRngduOlfwp84oDpbBgtpgcscb41REr1xY7XDVgHWoXW433AwHC0LPXe6ZicCDolm5VbZxINlQ6cuF9Z-a5I2GXsXd4jTdngsy" alt="Winter Coat" data-name="Winter Coat" data-price="2999">
+                        <div class="product-info">
+                            <h3>Winter Coat</h3>
+                            <p><strong>₹2999</strong></p>
+                        </div>
+                        <button class="gallery-cart-btn" onclick="addGalleryItemToCart('Winter Coat', 2999, 'https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcROzTW1y8nJGNNBSsXOCucRngduOlfwp84oDpbBgtpgcscb41REr1xY7XDVgHWoXW433AwHC0LPXe6ZicCDolm5VbZxINlQ6cuF9Z-a5I2GXsXd4jTdngsy')">Add to Cart</button>
+                    </div>
+                    <!-- Add more images as needed -->
+                </div>
+            </section>
+            <section id="recommendations">
+                <h2>Recommended Products</h2>
+                <div id="product-list"></div>
+            </section>
+            <section id="cart">
+                <h2>Your Shopping Cart</h2>
+                <div id="cart-items"></div>
+                <div id="total-price"></div>
+                <button id="checkout">Buy Now</button>
+            </section>
+        </main>
+        <footer>
+            <p>&copy; 2025 Clothing Recommendation Store</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+    </html>
